@@ -7,7 +7,7 @@
 <meta name="description" content="MoodLens AI กล้องอ่านอารมณ์หลายคนพร้อมกัน ทำงานในเครื่อง">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="MoodLens">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -45,10 +45,12 @@ button.chip{cursor:pointer}
 .grab i{display:block;width:40px;height:5px;border-radius:3px;background:#ffffff40;margin:0 auto}
 .grab:focus-visible i{background:var(--c)}
 .scroll{overflow-y:auto;flex:0 1 auto;min-height:0;overscroll-behavior:contain}
-.mood{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.mood small{display:block;color:var(--mute);font-size:12px}
-.mood .n{font-size:40px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#ffe066,#3ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mood .r{text-align:right}.mood .r b{font-size:17px;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.mood{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.mood small{display:block;color:var(--mute);font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mood .sc{text-align:center;min-width:72px;padding-right:14px;border-right:1px solid var(--line)}
+.mood .n{font-size:34px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#ffe066,#3ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mood .mt b{display:flex;align-items:center;gap:6px;font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mood .mt small{margin-top:2px}
 .bar{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;margin:10px 0 2px;background:#ffffff10}
 .bar i{height:100%;transition:width .4s}
 .ppl{display:flex;gap:8px;margin:10px 0 4px;overflow-x:auto;scrollbar-width:none;padding:2px}
@@ -59,7 +61,6 @@ button.chip{cursor:pointer}
 .p small{color:var(--mute)}
 .empty{color:var(--mute);font-size:13.5px;padding:8px 0;text-align:center;width:100%}
 .more,.ppl,.sheet .bar{display:none}.sheet.open .more{display:block}.sheet.open .ppl,.sheet.open .bar{display:flex}
-.mood .n{font-size:34px}
 .sec{margin-top:14px}
 .sec h2{font-size:14px;font-weight:400;color:var(--mute);margin:0 0 8px}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
@@ -135,11 +136,10 @@ button.chip{cursor:pointer}
     <button class="grab" id="grab" aria-label="ขยายหรือย่อผลวิเคราะห์" aria-expanded="false"><i></i></button>
     <div class="scroll">
       <div class="mood">
-        <div><small id="gK">บรรยากาศกลุ่ม</small><div class="n" id="gVal">–</div></div>
-        <div class="r"><small>ส่วนใหญ่</small><b id="gDom">ยังไม่มีผล</b></div>
+        <div class="sc"><div class="n" id="gVal">–</div><small>คะแนนบรรยากาศ</small></div>
+        <div class="mt"><b id="gTitle">ยังไม่มีผล</b><small id="gSub">กดปุ่มกลางเพื่อเริ่ม</small></div>
       </div>
       <div class="bar" id="gBar"></div>
-      <div class="k" id="gMood">ส่องกล้องไปที่คน แล้ว AI จะอ่านอารมณ์ทุกคนในภาพ</div>
       <div class="ppl" id="ppl"></div>
       <div class="more">
         <div class="sec" id="meetP" hidden>
@@ -171,13 +171,13 @@ button.chip{cursor:pointer}
 <script>
 {
 const EM=[
- {k:'happy',th:'มีความสุข',c:'#ffd60a',v:1,a:.6},
- {k:'surprised',th:'ประหลาดใจ',c:'#ff9f0a',v:.2,a:.9},
- {k:'neutral',th:'เฉย ๆ / สงบ',c:'#a1a1aa',v:0,a:.1},
- {k:'sad',th:'เศร้า',c:'#4d8dff',v:-.7,a:.2},
- {k:'angry',th:'โกรธ',c:'#ff453a',v:-.8,a:.85},
- {k:'fearful',th:'กลัว / กังวล',c:'#bf5af2',v:-.7,a:.8},
- {k:'disgusted',th:'รังเกียจ / ไม่พอใจ',c:'#32d74b',v:-.8,a:.5}];
+ {k:'happy',th:'มีความสุข',sh:'สุข',c:'#ffd60a',v:1,a:.6},
+ {k:'surprised',th:'ประหลาดใจ',sh:'ประหลาดใจ',c:'#ff9f0a',v:.2,a:.9},
+ {k:'neutral',th:'เฉย ๆ / สงบ',sh:'เฉย ๆ',c:'#a1a1aa',v:0,a:.1},
+ {k:'sad',th:'เศร้า',sh:'เศร้า',c:'#4d8dff',v:-.7,a:.2},
+ {k:'angry',th:'โกรธ',sh:'โกรธ',c:'#ff453a',v:-.8,a:.85},
+ {k:'fearful',th:'กลัว / กังวล',sh:'กังวล',c:'#bf5af2',v:-.7,a:.8},
+ {k:'disgusted',th:'รังเกียจ / ไม่พอใจ',sh:'ไม่พอใจ',c:'#32d74b',v:-.8,a:.5}];
 const MOUTH={happy:'M-7 3 Q0 10 7 3',surprised:'M-4 5 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0',neutral:'M-6 5 L6 5',sad:'M-7 8 Q0 1 7 8',angry:'M-7 8 Q0 2 7 8',fearful:'M-7 7 q2 -3 4 0 q2 3 4 0 q2 -3 4 0',disgusted:'M-7 7 L7 3'};
 const BROW={angry:'M-10 -9 L-3 -6 M10 -9 L3 -6',fearful:'M-10 -7 L-3 -10 M10 -7 L3 -10',disgusted:'M-10 -8 L-3 -8 M10 -10 L3 -7'};
 const MODELS=[['tiny_face_detector_model','tinyFaceDetector',261],['face_landmark_68_model','faceLandmark68Net',484],['face_expression_model','faceExpressionNet',446],['age_gender_model','ageGenderNet',581],['ssd_mobilenetv1_model','ssdMobilenetv1',7518]];
@@ -221,7 +221,7 @@ function detail(ps){
   if(s.p>.15){if(pair==='happy/surprised')txt+=' ดูตื่นเต้นดีใจ';else if(pair==='neutral/sad')txt+=' อาจเหนื่อยหรือหมองเล็กน้อย';else if(pair==='neutral/happy')txt+=' ดูผ่อนคลาย อารมณ์ดี';else if(pair==='surprised/fearful')txt+=' อาจตกใจ';else if(/^(angry|disgusted)\/(angry|disgusted)$/.test(pair))txt+=' ดูไม่พอใจค่อนข้างมาก';else if(pair==='neutral/angry')txt+=' อาจหงุดหงิดเล็กน้อย'}
   return {sorted,d,s,val,aro,txt};
 }
-const moodOf=v=>v>.35?'บรรยากาศดี เป็นบวก':v>.1?'ค่อนข้างเป็นบวก':v>-.1?'เป็นกลาง':v>-.35?'ค่อนข้างเป็นลบ':'ตึงเครียด เป็นลบ';
+const moodOf=v=>v>.35?'บรรยากาศดีมาก':v>.1?'ค่อนข้างดี':v>-.1?'เป็นกลาง':v>-.35?'ค่อนข้างตึง':'ตึงเครียด';
 
 // ---------- overlay on the picture ----------
 function drawIcon(g,e,x,y,r){
@@ -274,10 +274,6 @@ ov.addEventListener('click',e=>{
 // keep the camera area exactly above the bottom panel, on every phone
 const fitSheet=()=>{if(!sheet.classList.contains('open')&&innerWidth<900)document.documentElement.style.setProperty('--sheetH',sheet.offsetHeight+'px')};
 new ResizeObserver(fitSheet).observe(sheet);addEventListener('resize',fitSheet);
-// iPhone home-screen app: fill the whole screen (iOS leaves a gap under the panel otherwise)
-const iosApp=(/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&navigator.standalone;
-const fitIos=()=>{if(!iosApp)return;const port=matchMedia('(orientation: portrait)').matches,H=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);document.querySelector('.app').style.cssText='position:fixed;left:0;right:0;top:0;bottom:auto;height:'+H+'px'};
-fitIos();addEventListener('resize',fitIos);addEventListener('orientationchange',()=>setTimeout(fitIos,300));
 function openSheet(on){sheet.classList.toggle('open',on);$('grab').setAttribute('aria-expanded',on)}
 $('grab').addEventListener('click',()=>openSheet(!sheet.classList.contains('open')));
 let sy=null;$('grab').addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive:true});
@@ -296,14 +292,17 @@ function crop(b){
   try{g.drawImage(src,b.x-m,b.y-m,s,s,0,0,112,112)}catch(e){}return c;
 }
 function renderGroup(list){
-  if(!list.length){$('gVal').textContent='–';$('gDom').textContent=mode?'ไม่พบใบหน้า':'ยังไม่มีผล';$('gBar').innerHTML='';$('gMood').textContent=mode?'ลองให้หน้าตรง แสงสว่างขึ้น หรือเข้าใกล้กว่านี้':'ส่องกล้องไปที่คน แล้ว AI จะอ่านอารมณ์ทุกคนในภาพ';$('gK').textContent='บรรยากาศกลุ่ม';return}
+  const title=$('gTitle'),sub=$('gSub');
+  if(!list.length){$('gVal').textContent='–';title.textContent=mode?'ไม่พบใบหน้า':'ยังไม่มีผล';$('gBar').innerHTML='';
+    sub.textContent=mode?'หันหน้าตรง เพิ่มแสง หรือเข้าใกล้ขึ้น':(sel==='photo'?'กดปุ่มกลางเพื่อถ่ายรูป':'กดปุ่มกลางเพื่อเริ่ม');gText='';return}
   const avg=EM.map(e=>({...e,p:list.reduce((a,f)=>a+f.ps.find(x=>x.k===e.k).p,0)/list.length})),dg=detail(avg),cnt={};
   list.forEach(f=>{const k=detail(f.ps).d.k;cnt[k]=(cnt[k]||0)+1});
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],te=EM.find(e=>e.k===top[0]);
-  $('gK').textContent='บรรยากาศกลุ่ม · '+list.length+' คน';$('gVal').textContent=sign(dg.val);gText=list.length+' คน · บรรยากาศ '+sign(dg.val);
-  $('gDom').innerHTML=iconSvg(te,20)+' ';$('gDom').append(te.th);
+  const top=EM.find(e=>e.k===Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0]);
+  $('gVal').textContent=sign(dg.val);
+  title.innerHTML=iconSvg(top,20);title.append(' '+moodOf(dg.val));
+  sub.textContent=list.length+' คน · '+EM.filter(e=>cnt[e.k]).map(e=>e.sh+' '+cnt[e.k]).join(' · ');
   $('gBar').innerHTML=avg.map(e=>'<i style="width:'+(e.p*100).toFixed(1)+'%;background:'+e.c+'"></i>').join('');
-  $('gMood').textContent=moodOf(dg.val)+' · '+EM.filter(e=>cnt[e.k]).map(e=>e.th+' '+cnt[e.k]).join(' · ');
+  gText=list.length+' คน · บรรยากาศ '+sign(dg.val);
 }
 function renderPeople(){
   const el=$('ppl');
@@ -451,7 +450,7 @@ function setMode(m){
   if(mode&&mode!=='photo'&&mode!==m)stopAll();
   $('bFlip').disabled=m!=='live';
   if(!mode&&ready)idle(m==='photo'?'โหมดภาพถ่าย':m==='meet'?'โหมดประชุมออนไลน์':'กล้องสด',m==='photo'?'กดปุ่มกลางเพื่อถ่ายรูป หรือปุ่มซ้ายเพื่อเลือกรูป เหมาะกับภาพหมู่':m==='meet'?'กดปุ่มกลาง แล้วเลือกหน้าต่าง Zoom / Meet / Teams แบบตาราง':'กดปุ่มกลางเพื่อเปิดกล้อง แล้วส่องไปที่คน');
-  shutState();
+  shutState();if(!mode)renderGroup(shown);
 }
 document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('bShut').addEventListener('click',()=>{

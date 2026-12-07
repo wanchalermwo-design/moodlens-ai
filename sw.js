@@ -1,4 +1,4 @@
-const V='moodlens-v3';
+const V='moodlens-v4';
 const FILES=['./','index.html','face-api.js','manifest.json','icon-192.png','icon-512.png',
 'models/tiny_face_detector_model.json','models/face_landmark_68_model.json','models/face_expression_model.json','models/age_gender_model.json','models/ssd_mobilenetv1_model.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
