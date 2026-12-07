@@ -469,7 +469,11 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 if(ios&&!standalone)$('bInstall').hidden=false;
 $('bInstall').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('bInstall').hidden=true}else $('iosSheet').classList.add('open')});
 $('bIos').addEventListener('click',()=>$('iosSheet').classList.remove('open'));
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&!mode){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
+}
 
 loadModels().catch(e=>idle('โหลด AI ไม่สำเร็จ','ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้านี้ ('+e.message+')'));
 }
