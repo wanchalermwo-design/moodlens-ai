@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04070d">
+<meta name="theme-color" content="#0a0714">
 <meta name="description" content="MoodLens AI กล้องอ่านอารมณ์หลายคนพร้อมกัน ทำงานในเครื่อง">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,159 +14,184 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>MoodLens AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#04070d;--panel:rgba(12,22,38,.82);--line:#17304a;--cy:#2ee6ff;--ink:#e8f4ff;--mute:#7f98b3;--soft:#b9cbe0}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:radial-gradient(1000px 600px at 20% 0%,#0b2340 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#1a0f3a 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 "Chakra Petch",system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(46,230,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(46,230,255,.045) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:-1}
-header{display:flex;align-items:center;gap:12px;padding:14px max(4vw,14px) 6px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
-.logo{width:40px;height:40px;flex:none}
-h1{font-size:clamp(22px,4.5vw,30px);line-height:1.05;margin:0;font-weight:700;text-shadow:0 0 20px rgba(46,230,255,.35)}
-h1 span{color:var(--cy)}
-.sub{font-size:12.5px;color:var(--mute);margin:0}
-#bInstall{margin-left:auto;display:none}
-main{max-width:1240px;margin:0 auto;padding:0 max(4vw,12px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:16px;align-items:start}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.stat{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);margin:6px 0 8px;flex-wrap:wrap}
-.live{color:var(--mute);font-weight:600;display:flex;align-items:center;gap:6px;margin-right:auto}
-.live i{width:8px;height:8px;border-radius:50%;background:#3b4a5e}
-.live.on{color:var(--cy)}.live.on i{background:var(--cy);box-shadow:0 0 10px var(--cy);animation:pulse 1.4s infinite}
-.pill{border:1px solid var(--line);border-radius:20px;padding:1px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.view{position:relative;background:radial-gradient(circle at 50% 35%,#13202f,#05080d 75%);border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:70vh;width:100%;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line),0 0 50px rgba(46,230,255,.08)}
-@media(min-width:700px){.view{aspect-ratio:16/10}}
-.view video,.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
-.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}
+:root{color-scheme:dark;--glass:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.035));--chip:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--mute:#a99fd0;--v:#9e7bff;--c:#3ee7ff;--pk:#ff3d9a;--grad:linear-gradient(135deg,#9e7bff,#3ee7ff);--sheetH:238px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0a0714;color:#efeaff;font:16px/1.5 Kanit,system-ui,sans-serif;font-weight:300;overflow:hidden}
+body::before{content:"";position:fixed;inset:-15%;background:radial-gradient(40vmax 30vmax at 15% 10%,#7b2cff77,transparent 70%),radial-gradient(38vmax 32vmax at 95% 45%,#00d4ff55,transparent 70%),radial-gradient(40vmax 30vmax at 35% 100%,#ff3d9a44,transparent 70%);filter:blur(20px);pointer-events:none}
+b,strong{font-weight:500}
+.app{position:fixed;inset:0}
+.view{position:absolute;left:6px;right:6px;top:calc(env(safe-area-inset-top) + 50px);bottom:calc(var(--sheetH) - 18px);border-radius:24px;border:1.5px solid transparent;background:linear-gradient(#05030c,#05030c) padding-box,linear-gradient(135deg,#9e7bff,#3ee7ff,#ff3d9a) border-box;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 40px #7b2cff33}
+.view video,.view img,.view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.view video,.view img{display:none}
 .view.mirror video{transform:scaleX(-1)}
-.corner{position:absolute;width:28px;height:28px;border:2px solid rgba(46,230,255,.55);pointer-events:none}
-.c1{left:12px;top:12px;border-right:0;border-bottom:0}.c2{right:12px;top:12px;border-left:0;border-bottom:0}.c3{left:12px;bottom:12px;border-right:0;border-top:0}.c4{right:12px;bottom:12px;border-left:0;border-top:0}
-.scan{position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(180deg,transparent,rgba(46,230,255,.12),rgba(46,230,255,.45) 98%,transparent);pointer-events:none;display:none}
-.view.busy .scan{display:block;animation:scan 3.2s linear infinite}
-.idle{position:relative;text-align:center;padding:24px;max-width:360px;color:var(--soft);font-size:14.5px}
-.idle b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
-.prog{height:4px;border-radius:2px;background:#13233a;overflow:hidden;margin-top:14px}
-.prog i{display:block;height:100%;width:0;background:var(--cy);box-shadow:0 0 10px var(--cy);transition:width .2s}
-.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px;margin:12px 0}
-button,.btn{position:relative;font:inherit;font-weight:600;font-size:15px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;text-align:center}
-button svg,.btn svg{flex:none}
-button.pri{background:linear-gradient(180deg,#43ecff,#14a9c9);border-color:#43ecff;color:#02121a;box-shadow:0 0 18px rgba(46,230,255,.35)}
-button.on{border-color:var(--cy);color:var(--cy);background:var(--panel);box-shadow:inset 0 0 0 1px var(--cy)}
-button:disabled{opacity:.4;cursor:default}
-button:focus-visible,.btn:focus-within{outline:2px solid var(--cy);outline-offset:2px}
-.btn input{position:absolute;width:1px;height:1px;opacity:0}
-.msg{background:rgba(255,178,36,.1);border:1px solid rgba(255,178,36,.45);color:#ffd58a;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px;display:none}
-.note{font-size:12.5px;color:var(--mute);margin:0}
-aside{display:grid;gap:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+@media(max-width:899px){.view.cover video,.view.cover canvas{object-fit:cover}}
+.view canvas{cursor:pointer}
+.idle{position:relative;text-align:center;padding:24px;max-width:320px;color:var(--mute);font-size:14.5px}
+.idle b{display:block;font-size:22px;margin-bottom:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prog{height:4px;border-radius:2px;background:#ffffff18;overflow:hidden;margin-top:16px}
+.prog i{display:block;height:100%;width:0;background:var(--grad);box-shadow:0 0 10px var(--c);transition:width .2s}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 9px) 14px 6px;display:flex;align-items:center;gap:8px;z-index:3}
+.top b{font-size:20px;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.top b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{background:rgba(255,255,255,.08);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:20px;padding:3px 11px;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#efeaff;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+.chip.live{color:var(--c)}.chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.chip.rec{color:#fff;background:rgba(255,45,85,.85);border-color:transparent}.chip.rec::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+button.chip{cursor:pointer}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:var(--sheetH);background:var(--glass),rgba(14,10,28,.72);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border-radius:28px 28px 0 0;border-top:1px solid var(--line);padding:6px 16px calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;z-index:4;transition:max-height .35s ease}
+.sheet.open{max-height:88vh}
+.grab{all:unset;display:block;width:100%;padding:4px 0 10px;cursor:pointer}
+.grab i{display:block;width:40px;height:5px;border-radius:3px;background:#ffffff40;margin:0 auto}
+.grab:focus-visible i{background:var(--c)}
+.scroll{overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.mood{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.mood small{display:block;color:var(--mute);font-size:12px}
+.mood .n{font-size:40px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#ffe066,#3ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mood .r{text-align:right}.mood .r b{font-size:17px;display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.bar{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;margin:10px 0 2px;background:#ffffff10}
+.bar i{height:100%;transition:width .4s}
+.ppl{display:flex;gap:8px;margin:10px 0 4px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.ppl::-webkit-scrollbar{display:none}
+.p{flex:1 0 92px;max-width:140px;background:var(--glass);border-radius:16px;padding:8px 6px;text-align:center;font-size:12px;border:1px solid var(--line);cursor:pointer;color:#efeaff;font-family:inherit;font-weight:300}
+.p.hl{border-color:var(--c);box-shadow:0 0 14px #3ee7ff55}
+.p b{display:block;font-size:16px;line-height:1.3}
+.p small{color:var(--mute)}
+.empty{color:var(--mute);font-size:13.5px;padding:8px 0;text-align:center;width:100%}
+.more,.ppl,.sheet .bar{display:none}.sheet.open .more{display:block}.sheet.open .ppl,.sheet.open .bar{display:flex}
+.mood .n{font-size:34px}
+.sec{margin-top:14px}
+.sec h2{font-size:14px;font-weight:400;color:var(--mute);margin:0 0 8px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.card.hl{border-color:var(--c);box-shadow:0 0 18px #3ee7ff33}
+.pc{display:grid;grid-template-columns:56px minmax(0,1fr) 96px;gap:12px;align-items:center}
+.pc canvas{width:56px;height:56px;border-radius:16px;border:1px solid var(--line)}
+.pc svg{width:96px;height:96px}
 .k{font-size:12px;color:var(--mute)}
-h2{font-size:16px;margin:0 0 8px;color:var(--cy);font-weight:600}
-.grp{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
-.gauge{position:relative;width:96px;height:96px}.gauge svg{width:100%;height:100%}
-.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:var(--cy);text-shadow:0 0 12px rgba(46,230,255,.6);font-variant-numeric:tabular-nums}
-.big{font-size:19px;font-weight:600;line-height:1.25}
-.stack{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 6px;gap:2px;background:#0c1828}
-.stack span{height:100%;border-radius:2px;transition:width .4s}
-.cnt{font-size:12px;color:var(--mute)}
-.spark svg{width:100%;height:80px;display:block}
-.who{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #12233a}
-.who:last-child{border:0}
-.who em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
-.cards{display:grid;gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;scroll-margin-top:12px}
-.card.hl{border-color:var(--cy);box-shadow:0 0 24px rgba(46,230,255,.25)}
-.pc{display:grid;grid-template-columns:64px minmax(0,1fr) 110px;gap:12px;align-items:center}
-.pc canvas{width:64px;height:64px;border-radius:14px;border:1px solid var(--line)}
-.pc svg{width:110px;height:110px}
-@media(max-width:400px){.pc{grid-template-columns:56px minmax(0,1fr)}.pc svg{grid-column:1/-1;margin:0 auto;width:150px;height:150px}}
-.dom{font-size:20px;font-weight:700;line-height:1.2}
-.read{font-size:13px;color:var(--soft);margin:8px 0}
-.row{display:grid;grid-template-columns:7.4em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;margin:4px 0}
-.row .t{height:6px;border-radius:3px;background:#13233a;overflow:hidden}.row .t i{display:block;height:100%;border-radius:3px}
+.dom{font-size:19px;font-weight:500;line-height:1.25}
+.read{font-size:13px;color:#d9d2ff;margin:8px 0}
+.row{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.row .t{height:6px;border-radius:3px;background:#ffffff12;overflow:hidden}.row .t i{display:block;height:100%;border-radius:3px}
 .row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(80px,100%),1fr));gap:6px;margin-top:10px}
-.chips div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:11px;color:var(--mute);line-height:1.3}
-.chips b{display:block;color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
-.empty{color:var(--mute);font-size:14px}
-.sheet{position:fixed;inset:0;background:rgba(2,5,10,.75);display:none;place-items:end center;z-index:9;padding:16px}
-.sheet.open{display:grid}
-.sheet .panel{max-width:460px;width:100%;margin-bottom:env(safe-area-inset-bottom)}
-.sheet ol{padding-left:1.3em;margin:8px 0 14px;color:var(--soft)}
-footer{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:10px}
-@keyframes scan{to{top:100%}}
-@keyframes pulse{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.view.busy .scan{animation:none;display:none}.live.on i{animation:none}}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.chips div{background:#ffffff0a;border:1px solid var(--line);border-radius:12px;padding:6px 8px;font-size:11px;color:var(--mute);line-height:1.3}
+.chips b{display:block;color:#fff;font-size:14.5px;white-space:nowrap}
+.spark svg{width:100%;height:70px;display:block}
+.who{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
+.who:last-child{border:0}.who em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.wide{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line);background:#ffffff12;color:#fff;font:inherit;font-size:14.5px;margin-top:8px;cursor:pointer}
+.wide.pri{background:var(--grad);color:#0a0714;font-weight:500;border:0}
+.note{font-size:11.5px;color:var(--mute);margin:12px 0 4px}
+.modes{display:flex;justify-content:center;gap:4px;margin:8px auto 8px;padding:4px;border-radius:20px;background:#ffffff0c;border:1px solid var(--line);width:max-content}
+.modes button{all:unset;cursor:pointer;font-size:13px;color:#cfc6ff;padding:5px 14px;border-radius:16px}
+.modes button[aria-pressed=true]{background:var(--grad);color:#0a0714;font-weight:500}
+.modes button:focus-visible{outline:2px solid var(--c)}
+.shut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px}
+.shut .l{justify-self:start}.shut .rt{justify-self:end;display:flex;gap:10px}
+.sm{width:46px;height:46px;border-radius:16px;background:#ffffff10;border:1px solid var(--line);display:grid;place-items:center;color:#cfc6ff;cursor:pointer;position:relative;padding:0}
+.sm:disabled{opacity:.3;cursor:default}
+.sm input{position:absolute;width:1px;height:1px;opacity:0}
+.sm.recon{background:rgba(255,45,85,.9);color:#fff;border-color:transparent}
+.sb{width:72px;height:72px;border-radius:50%;border:3px solid transparent;background:linear-gradient(#120c22,#120c22) padding-box,var(--grad) border-box;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 0 22px #7b2cff66}
+.sb i{display:block;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#7b2cff,#00b8e6);transition:all .2s}
+.sb.on i{width:26px;height:26px;border-radius:7px;background:#ff2d55}
+.sb:disabled{opacity:.4}
+.sm:focus-visible,.sb:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.msg{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 68px);background:rgba(20,14,36,.92);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:16px;padding:10px 14px;font-size:13.5px;z-index:5;display:none;margin:0}
+.saved{position:absolute;left:16px;right:16px;bottom:calc(var(--sheetH) + 4px);z-index:6;background:rgba(20,14,36,.94);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:none;gap:10px;align-items:center}
+.saved.open{display:flex}.saved span{flex:1;font-size:13.5px}.saved .wide{width:auto;margin:0;padding:0 16px}
+.ios{position:fixed;inset:0;background:#000a;display:none;place-items:end center;z-index:9;padding:16px}
+.ios.open{display:grid}
+.ios div{background:#1a1230;border:1px solid var(--line);border-radius:22px;padding:18px;max-width:420px;width:100%}
+.ios ol{padding-left:1.3em;color:#d9d2ff}
+@media(min-width:900px){
+  :root{--sheetH:100vh}
+  .view{right:404px;bottom:8px;left:8px}
+  .sheet{left:auto;right:12px;top:12px;bottom:12px;width:384px;max-height:none;border-radius:26px;border:1px solid var(--line)}
+  .sheet .more{display:block}.sheet .ppl,.sheet .bar{display:flex}.grab{display:none}
+  .top{right:400px}.saved{right:408px;bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){.sheet,.sb i,.bar i,.prog i{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#071425" stroke="#2ee6ff" stroke-opacity=".6"/><circle cx="20" cy="20" r="10" fill="#ffd23f"/><circle cx="16.5" cy="18" r="1.4" fill="#071425"/><circle cx="23.5" cy="18" r="1.4" fill="#071425"/><path d="M15.5 22q4.5 4.5 9 0" stroke="#071425" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M6 12V6h6M34 12V6h-6M6 28v6h6M34 28v6h-6" stroke="#2ee6ff" stroke-width="2" fill="none"/></svg>
-  <div><h1>MoodLens <span>AI</span></h1><p class="sub">กล้องอ่านอารมณ์ หลายคนพร้อมกัน · AI ทำงานในเครื่อง ไม่ส่งภาพออก</p></div>
-  <button id="bInstall"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>ติดตั้งแอป</button>
-</header>
-<main>
-  <section>
-    <div class="stat"><span class="live" id="live"><i></i><span id="liveT">พร้อมใช้งาน</span></span><span class="pill" id="sFaces">0 ใบหน้า</span><span class="pill" id="sFps">– FPS</span><span class="pill" id="sTime" hidden>00:00</span></div>
-    <div class="view" id="view">
-      <video id="vid" playsinline muted></video>
-      <img id="img" alt="ภาพที่วิเคราะห์">
-      <canvas id="ov" aria-label="ผลวิเคราะห์บนภาพ แตะที่ใบหน้าเพื่อดูรายละเอียด"></canvas>
-      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-      <div class="scan"></div>
-      <div class="idle" id="idle"><b id="idleT">กำลังโหลด AI…</b><span id="idleS">ครั้งแรกประมาณ 10 MB ครั้งต่อไปเปิดได้ทันทีแม้ไม่มีเน็ต</span><div class="prog"><i id="prog"></i></div></div>
-    </div>
-    <div class="ctrl">
-      <button class="pri" id="bLive" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg><span>เปิดกล้องสด</span></button>
-      <label class="btn"><input type="file" accept="image/*" capture="environment" id="fCam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>ถ่ายรูป</label>
-      <label class="btn"><input type="file" accept="image/*" id="fPick"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 5 5 3-3 5 5"/></svg>เลือกรูป</label>
-      <button id="bMeet" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></svg><span>ประชุมออนไลน์</span></button>
-      <button id="bFlip" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>สลับกล้อง</button>
-    </div>
-    <p class="msg" id="msg"></p>
-    <p class="note">กล้องสดอัปเดตผลต่อเนื่อง · ถ่ายรูปใช้ตัวตรวจจับละเอียดกว่า เหมาะกับภาพหมู่ · ประชุมออนไลน์ใช้บนคอม เลือกหน้าต่าง Zoom / Meet / Teams แบบตาราง · แตะใบหน้าบนจอเพื่อดูการ์ดของคนนั้น</p>
-  </section>
-  <aside>
-    <div class="panel">
-      <div class="grp">
-        <div class="gauge"><svg id="gauge" viewBox="0 0 100 100" role="img" aria-label="ดัชนีอารมณ์กลุ่ม"></svg><b id="gVal">–</b></div>
-        <div><div class="k" id="gK">ดัชนีอารมณ์กลุ่ม</div><div class="big" id="gMood">ยังไม่มีผล</div><div class="stack" id="gStack"></div><div class="cnt" id="gCnt">ส่องกล้องหรือถ่ายรูปที่มีคนอยู่ในภาพ</div></div>
+<div class="app">
+  <div class="view" id="view">
+    <video id="vid" playsinline muted></video>
+    <img id="img" alt="ภาพที่วิเคราะห์">
+    <canvas id="ov" aria-label="ผลวิเคราะห์บนภาพ แตะที่ใบหน้าเพื่อดูรายละเอียด"></canvas>
+    <div class="idle" id="idle"><b id="idleT">กำลังโหลด AI…</b><span id="idleS">ครั้งแรกประมาณ 10 MB ครั้งต่อไปเปิดได้ทันทีแม้ไม่มีเน็ต</span><div class="prog"><i id="prog"></i></div></div>
+  </div>
+  <div class="top">
+    <b><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9e7bff"/><stop offset="1" stop-color="#3ee7ff"/></linearGradient></defs><circle cx="20" cy="20" r="11" fill="#ffd60a"/><circle cx="16.5" cy="18" r="1.5" fill="#000"/><circle cx="23.5" cy="18" r="1.5" fill="#000"/><path d="M15.5 22q4.5 4.5 9 0" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M4 12V4h8M36 12V4h-8M4 28v8h8M36 28v8h-8" stroke="url(#lg)" stroke-width="2.6" fill="none"/></svg><span>MoodLens AI</span></b>
+    <span class="chip rec" id="sRec" hidden>REC 00:00</span><span class="chip" id="sTime" hidden>00:00</span>
+    <span class="chip" id="sFaces">พร้อม</span>
+    <button class="chip" id="bInstall" hidden>ติดตั้งแอป</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="saved" id="saved"><span id="savedT">อัดวิดีโอเสร็จแล้ว</span><button class="wide pri" id="bSave">บันทึกวิดีโอ</button><button class="wide" id="bSaveX" aria-label="ปิด">ปิด</button></div>
+
+  <section class="sheet" id="sheet" aria-label="ผลวิเคราะห์">
+    <button class="grab" id="grab" aria-label="ขยายหรือย่อผลวิเคราะห์" aria-expanded="false"><i></i></button>
+    <div class="scroll">
+      <div class="mood">
+        <div><small id="gK">บรรยากาศกลุ่ม</small><div class="n" id="gVal">–</div></div>
+        <div class="r"><small>ส่วนใหญ่</small><b id="gDom">ยังไม่มีผล</b></div>
+      </div>
+      <div class="bar" id="gBar"></div>
+      <div class="k" id="gMood">ส่องกล้องไปที่คน แล้ว AI จะอ่านอารมณ์ทุกคนในภาพ</div>
+      <div class="ppl" id="ppl"></div>
+      <div class="more">
+        <div class="sec" id="meetP" hidden>
+          <h2>บรรยากาศตลอดการประชุม</h2>
+          <div class="card"><div class="spark"><svg id="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="กราฟบรรยากาศตามเวลา"></svg></div><div class="k" id="meetNote">เริ่มเก็บข้อมูล…</div><div id="who" style="margin-top:8px"></div><button class="wide" id="bCopy">คัดลอกสรุปการประชุม</button></div>
+        </div>
+        <div class="sec"><h2>รายละเอียดรายคน</h2><div id="cards"><div class="empty">ยังไม่พบใบหน้า</div></div></div>
+        <p class="note">ผลอ่านจากสีหน้าเท่านั้น เป็นค่าประมาณ ไม่ใช่การวินิจฉัยความรู้สึกจริง · AI ทำงานในเครื่อง ไม่ส่งภาพออก · หากใช้ในการประชุม ควรแจ้งผู้เข้าร่วมก่อน</p>
       </div>
     </div>
-    <div class="panel" id="meetP" hidden>
-      <h2>บรรยากาศตลอดการประชุม</h2>
-      <div class="spark"><svg id="spark" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="กราฟบรรยากาศตามเวลา"></svg></div>
-      <div class="k" id="meetNote">เริ่มเก็บข้อมูล…</div>
-      <div id="who" style="margin-top:10px"></div>
-      <button id="bCopy" style="margin-top:10px;width:100%">คัดลอกสรุปการประชุม</button>
+    <div class="modes" role="group" aria-label="โหมด">
+      <button data-m="photo" aria-pressed="false">ภาพถ่าย</button>
+      <button data-m="live" aria-pressed="true">กล้องสด</button>
+      <button data-m="meet" aria-pressed="false" id="mMeet">ประชุม</button>
     </div>
-    <div class="cards" id="cards"></div>
-  </aside>
-  <footer>ผลอ่านจากสีหน้าเท่านั้น เป็นค่าประมาณ ไม่ใช่การวินิจฉัยความรู้สึกจริง อายุและเพศเป็นค่าประมาณ แสงสว่างและหน้าตรงให้ผลแม่นขึ้น · หากใช้ในการประชุม ควรแจ้งผู้เข้าร่วมก่อน</footer>
-</main>
-<div class="sheet" id="sheet"><div class="panel"><h2>ติดตั้ง MoodLens บน iPhone / iPad</h2><ol><li>เปิดลิงก์นี้ใน Safari</li><li>แตะปุ่ม แชร์ (สี่เหลี่ยมมีลูกศรขึ้น)</li><li>เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วแตะ "เพิ่ม"</li></ol><button id="bSheet" style="width:100%">เข้าใจแล้ว</button></div></div>
+    <div class="shut">
+      <label class="sm l" aria-label="เลือกรูปจากเครื่อง"><input type="file" accept="image/*" id="fPick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 5 5 3-3 5 5"/></svg></label>
+      <button class="sb" id="bShut" aria-label="เริ่ม" disabled><i></i></button>
+      <div class="rt">
+        <button class="sm" id="bRec" aria-label="อัดวิดีโอ" disabled><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#ff2d55"/></svg></button>
+        <button class="sm" id="bFlip" aria-label="สลับกล้องหน้า/หลัง"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg></button>
+      </div>
+    </div>
+    <input type="file" accept="image/*" capture="environment" id="fCam" hidden>
+  </section>
+</div>
+<div class="ios" id="iosSheet"><div><b style="font-size:18px">ติดตั้ง MoodLens บน iPhone / iPad</b><ol><li>เปิดลิงก์นี้ใน Safari</li><li>แตะปุ่มแชร์ (สี่เหลี่ยมมีลูกศรขึ้น)</li><li>เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วแตะ "เพิ่ม"</li></ol><button class="wide" id="bIos">เข้าใจแล้ว</button></div></div>
 <script src="face-api.js"></script>
 <script>
 {
 const EM=[
- {k:'happy',th:'มีความสุข',sh:'สุข',c:'#ffd23f',v:1,a:.6},
- {k:'surprised',th:'ประหลาดใจ',sh:'ประหลาดใจ',c:'#ff8a3d',v:.2,a:.9},
- {k:'neutral',th:'เฉย ๆ / สงบ',sh:'เฉย',c:'#9aa7b8',v:0,a:.1},
- {k:'sad',th:'เศร้า',sh:'เศร้า',c:'#3d8bff',v:-.7,a:.2},
- {k:'angry',th:'โกรธ',sh:'โกรธ',c:'#ff4d5e',v:-.8,a:.85},
- {k:'fearful',th:'กลัว / กังวล',sh:'กังวล',c:'#a77bff',v:-.7,a:.8},
- {k:'disgusted',th:'รังเกียจ / ไม่พอใจ',sh:'ไม่พอใจ',c:'#3ddc84',v:-.8,a:.5}];
+ {k:'happy',th:'มีความสุข',c:'#ffd60a',v:1,a:.6},
+ {k:'surprised',th:'ประหลาดใจ',c:'#ff9f0a',v:.2,a:.9},
+ {k:'neutral',th:'เฉย ๆ / สงบ',c:'#a1a1aa',v:0,a:.1},
+ {k:'sad',th:'เศร้า',c:'#4d8dff',v:-.7,a:.2},
+ {k:'angry',th:'โกรธ',c:'#ff453a',v:-.8,a:.85},
+ {k:'fearful',th:'กลัว / กังวล',c:'#bf5af2',v:-.7,a:.8},
+ {k:'disgusted',th:'รังเกียจ / ไม่พอใจ',c:'#32d74b',v:-.8,a:.5}];
 const MOUTH={happy:'M-7 3 Q0 10 7 3',surprised:'M-4 5 a4 5 0 1 0 8 0 a4 5 0 1 0 -8 0',neutral:'M-6 5 L6 5',sad:'M-7 8 Q0 1 7 8',angry:'M-7 8 Q0 2 7 8',fearful:'M-7 7 q2 -3 4 0 q2 3 4 0 q2 -3 4 0',disgusted:'M-7 7 L7 3'};
 const BROW={angry:'M-10 -9 L-3 -6 M10 -9 L3 -6',fearful:'M-10 -7 L-3 -10 M10 -7 L3 -10',disgusted:'M-10 -8 L-3 -8 M10 -10 L3 -7'};
 const MODELS=[['tiny_face_detector_model','tinyFaceDetector',261],['face_landmark_68_model','faceLandmark68Net',484],['face_expression_model','faceExpressionNet',446],['age_gender_model','ageGenderNet',581],['ssd_mobilenetv1_model','ssdMobilenetv1',7518]];
 const $=id=>document.getElementById(id);
-const view=$('view'),vid=$('vid'),img=$('img'),ov=$('ov');
-let ready=false,stream=null,mode='',facing='user',tracks=[],nextId=1,lastUi=0,shown=[],src=null,fpsT=[],t0=0,timeline=[],lastSample=0,hlId=0;
+const view=$('view'),vid=$('vid'),img=$('img'),ov=$('ov'),sheet=$('sheet');
+let ready=false,stream=null,mode='',sel='live',facing='user',tracks=[],nextId=1,lastUi=0,shown=[],src=null,t0=0,timeline=[],lastSample=0,hlId=0,msgT=0;
+const canMeet=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
 
-const say=t=>{$('msg').textContent=t;$('msg').style.display=t?'block':'none'};
+const say=(t,ms)=>{const m=$('msg');m.textContent=t;m.style.display=t?'block':'none';clearTimeout(msgT);if(t)msgT=setTimeout(()=>m.style.display='none',ms||6000)};
 const idle=(t,s)=>{$('idle').style.display=t?'block':'none';if(t){$('idleT').textContent=t;$('idleS').textContent=s||''}};
-const live=(on,t)=>{$('live').classList.toggle('on',on);$('liveT').textContent=t;view.classList.toggle('busy',on)};
 const fmt=s=>{s=Math.floor(s);return (s>=3600?Math.floor(s/3600)+':':'')+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const iconSvg=(e,sz)=>'<svg width="'+sz+'" height="'+sz+'" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" fill="'+e.c+'"/><circle cx="-5.5" cy="-3" r="2" fill="#0a0f18"/><circle cx="5.5" cy="-3" r="2" fill="#0a0f18"/><path d="'+MOUTH[e.k]+'" stroke="#0a0f18" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+(BROW[e.k]?'<path d="'+BROW[e.k]+'" stroke="#0a0f18" stroke-width="2" stroke-linecap="round"/>':'')+'</svg>';
+const sign=v=>(v>=0?'+':'')+Math.round(v*100);
+const iconSvg=(e,sz)=>'<svg width="'+sz+'" height="'+sz+'" viewBox="-17 -17 34 34" aria-hidden="true"><circle r="16" fill="'+e.c+'"/><circle cx="-5.5" cy="-3" r="2" fill="#111"/><circle cx="5.5" cy="-3" r="2" fill="#111"/><path d="'+MOUTH[e.k]+'" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+(BROW[e.k]?'<path d="'+BROW[e.k]+'" stroke="#111" stroke-width="2" stroke-linecap="round"/>':'')+'</svg>';
 
 async function loadModels(){
   const tf=faceapi.tf;
@@ -182,10 +207,8 @@ async function loadModels(){
     const bin=atob(j.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     faceapi.nets[net].loadFromWeightMap(tf.io.decodeWeights(u.buffer,j.specs));
   }
-  ready=true;$('bLive').disabled=false;$('bMeet').disabled=!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
-  if($('bMeet').disabled)$('bMeet').title='ใช้ได้บนคอมพิวเตอร์ (Chrome / Edge)';
-  $('prog').parentElement.style.display='none';
-  idle('พร้อมสแกน','เลือกโหมดด้านล่าง แล้วส่องไปที่คน');
+  ready=true;$('bShut').disabled=false;$('prog').parentElement.style.display='none';
+  setMode(sel);
 }
 
 function probs(ex){const o=EM.map(e=>({...e,p:ex[e.k]||0}));const s=o.reduce((a,b)=>a+b.p,0)||1;o.forEach(x=>x.p/=s);return o}
@@ -201,185 +224,245 @@ function detail(ps){
 }
 const moodOf=v=>v>.35?'บรรยากาศดี เป็นบวก':v>.1?'ค่อนข้างเป็นบวก':v>-.1?'เป็นกลาง':v>-.35?'ค่อนข้างเป็นลบ':'ตึงเครียด เป็นลบ';
 
-// ---------- drawing on the viewfinder ----------
+// ---------- overlay on the picture ----------
 function drawIcon(g,e,x,y,r){
   g.save();g.translate(x,y);g.scale(r/16,r/16);
-  g.shadowColor=e.c;g.shadowBlur=18;g.beginPath();g.arc(0,0,16,0,7);g.fillStyle=e.c;g.fill();g.shadowBlur=0;
-  g.fillStyle='#0a0f18';for(const ex of[-5.5,5.5]){g.beginPath();g.arc(ex,-3,2,0,7);g.fill()}
-  g.strokeStyle='#0a0f18';g.lineCap='round';g.lineWidth=2.2;g.stroke(new Path2D(MOUTH[e.k]));
+  g.shadowColor=e.c;g.shadowBlur=14;g.beginPath();g.arc(0,0,16,0,7);g.fillStyle=e.c;g.fill();g.shadowBlur=0;
+  g.fillStyle='#111';for(const ex of[-5.5,5.5]){g.beginPath();g.arc(ex,-3,2,0,7);g.fill()}
+  g.strokeStyle='#111';g.lineCap='round';g.lineWidth=2.2;g.stroke(new Path2D(MOUTH[e.k]));
   if(BROW[e.k]){g.lineWidth=2;g.stroke(new Path2D(BROW[e.k]))}
   g.restore();
 }
 function draw(list,w,h){
-  view.style.aspectRatio=Math.max(.6,Math.min(2,w/h));
   ov.width=w;ov.height=h;const g=ov.getContext('2d');g.clearRect(0,0,w,h);
-  const mir=view.classList.contains('mirror'),disp=Math.min(ov.clientWidth/w,ov.clientHeight/h)||1,u=1/disp,fs=14*u;
-  const placed=[];
-  for(const f of [...list].sort((a,b)=>a.box.y-b.box.y)){
-    const b=f.box,dd=detail(f.ps).d,x=mir?w-b.x-b.width:b.x,cx=x+b.width/2,c=dd.c,l=b.width*.22,lw=Math.max(2,2.6*u);
-    if(f.pts){g.fillStyle='rgba(46,230,255,.6)';for(const p of f.pts){g.beginPath();g.arc(mir?w-p.x:p.x,p.y,Math.max(1,1.1*u),0,7);g.fill()}}
-    g.strokeStyle=c;g.lineWidth=lw*(f.id===hlId?1.6:1);g.shadowColor=c;g.shadowBlur=8;g.beginPath();
-    g.moveTo(x,b.y+l);g.lineTo(x,b.y);g.lineTo(x+l,b.y);g.moveTo(x+b.width-l,b.y);g.lineTo(x+b.width,b.y);g.lineTo(x+b.width,b.y+l);
-    g.moveTo(x+b.width,b.y+b.height-l);g.lineTo(x+b.width,b.y+b.height);g.lineTo(x+b.width-l,b.y+b.height);g.moveTo(x+l,b.y+b.height);g.lineTo(x,b.y+b.height);g.lineTo(x,b.y+b.height-l);
-    g.stroke();g.shadowBlur=0;
-    g.font='600 '+fs+'px "Chakra Petch",sans-serif';
-    let t='#'+f.id+' '+dd.th+' '+Math.round(dd.p*100)+'%';
-    // crowded scene: short label, the icon already shows the emotion
-    if(g.measureText(t).width>b.width*1.5&&list.length>1)t='#'+f.id+' '+Math.round(dd.p*100)+'%';
-    const tw=g.measureText(t).width+fs*1.2,ph=fs*1.6,r=Math.max(fs*1.25,Math.min(b.width*.2,fs*2.2)),blk=ph+r*2+fs*.6;
-    let py=b.y-ph-fs*1.1;const top=r*2+fs*.6;if(py<top)py=top;
-    const hits=y=>placed.some(q=>cx-tw/2<q.x2&&cx+tw/2>q.x1&&y-r*2-fs*.6<q.y2&&y+ph>q.y1);
+  const mir=view.classList.contains('mirror'),disp=(getComputedStyle(ov).objectFit==='cover'?Math.max:Math.min)(ov.clientWidth/w,ov.clientHeight/h)||1,u=1/disp,fs=14*u,placed=[];
+  for(const f of [...list].sort((a,b)=>(a.sb||a.box).y-(b.sb||b.box).y)){
+    const b=f.sb||f.box,dd=detail(f.ps).d,x=mir?w-b.x-b.width:b.x,cx=x+b.width/2,hl=f.id===hlId,rr=Math.min(b.width*.2,16*u);
+    // neon frame: soft glow + crisp line in the emotion colour
+    g.strokeStyle=dd.c;g.shadowColor=dd.c;g.shadowBlur=14*u;g.lineWidth=(hl?3.4:2.4)*u;
+    g.beginPath();g.roundRect(x,b.y,b.width,b.height,rr);g.stroke();g.shadowBlur=0;
+    // label: glowing icon + text in a dark glass pill, floating above the head
+    g.font='500 '+fs+'px Kanit,sans-serif';
+    const full=dd.th+' '+Math.round(dd.p*100)+'%',ratio=g.measureText(full).width/b.width;
+    if(f.short===undefined)f.short=list.length>1&&ratio>1.6;else if(f.short&&ratio<1.3)f.short=false;else if(!f.short&&list.length>1&&ratio>1.9)f.short=true;
+    const t=f.short?Math.round(dd.p*100)+'%':full;
+    const ph=fs*2.1,ir=fs*.75,tw=g.measureText(t).width+ph+fs*.7,blk=ph+fs*.6;
+    let py=b.y-ph-fs*.7;const top=fs*.4;if(py<top)py=top;
+    const hits=y=>placed.some(q=>cx-tw/2<q.x2&&cx+tw/2>q.x1&&y<q.y2&&y+ph>q.y1);
     for(let k=0;k<6&&hits(py);k++){const up=py-blk;py=up>=top?up:py+blk}
-    placed.push({x1:Math.min(cx-tw/2,cx-r),x2:Math.max(cx+tw/2,cx+r),y1:py-r*2-fs*.6,y2:py+ph});
-    g.setLineDash([2*u,3*u]);g.lineWidth=1.5*u;g.beginPath();g.moveTo(cx,py+ph);g.lineTo(cx,b.y-2);g.stroke();g.setLineDash([]);
-    g.fillStyle='rgba(6,10,18,.85)';g.beginPath();g.roundRect(cx-tw/2,py,tw,ph,fs*.35);g.fill();g.lineWidth=1.2*u;g.stroke();
-    g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText(t,cx,py+ph/2+1);
-    drawIcon(g,dd,cx,py-r-fs*.3,r);
-    f.hit={x:Math.min(x,cx-tw/2),y:py-r*2,w:Math.max(b.width,tw),h:b.y+b.height-py+r*2};
+    // glide the label to its new place instead of jumping
+    if(f.lpy!==undefined&&Math.abs(f.lpy-py)<h*.3)py=f.lpy+(py-f.lpy)*.3;f.lpy=py;
+    placed.push({x1:cx-tw/2,x2:cx+tw/2,y1:py,y2:py+ph});
+    g.fillStyle='rgba(12,8,26,.72)';g.beginPath();g.roundRect(cx-tw/2,py,tw,ph,ph/2);g.fill();
+    g.strokeStyle=dd.c+'99';g.lineWidth=1.2*u;g.stroke();
+    drawIcon(g,dd,cx-tw/2+ph/2,py+ph/2,ir);
+    g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(t,cx-tw/2+ph-fs*.05,py+ph/2+1);
+    f.hit={x:Math.min(x,cx-tw/2),y:py,w:Math.max(b.width,tw),h:b.y+b.height-py};
   }
 }
+function focusPerson(id){hlId=id;if(!mode||mode==='photo')draw(shown,ov.width,ov.height);renderPeople();renderCards();openSheet(true);const el=$('card'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
 ov.addEventListener('click',e=>{
-  const r=ov.getBoundingClientRect(),s=Math.min(r.width/ov.width,r.height/ov.height),ox=(r.width-ov.width*s)/2,oy=(r.height-ov.height*s)/2;
+  const r=ov.getBoundingClientRect(),s=(getComputedStyle(ov).objectFit==='cover'?Math.max:Math.min)(r.width/ov.width,r.height/ov.height),ox=(r.width-ov.width*s)/2,oy=(r.height-ov.height*s)/2;
   const x=(e.clientX-r.left-ox)/s,y=(e.clientY-r.top-oy)/s,f=shown.find(f=>f.hit&&x>=f.hit.x&&x<=f.hit.x+f.hit.w&&y>=f.hit.y&&y<=f.hit.y+f.hit.h);
-  if(!f)return;hlId=f.id;renderCards();const el=$('card'+f.id);if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(f)focusPerson(f.id);
 });
 
-// ---------- side panels ----------
-function gauge(v){
-  const P=a=>[50+40*Math.cos(a),50+40*Math.sin(a)],a0=Math.PI*.75,a1=Math.PI*2.25,vv=isNaN(v)?0:Math.max(-1,Math.min(1,v)),av=a0+(a1-a0)*(vv+1)/2,[sx,sy]=P(a0),[ex,ey]=P(a1),[vx,vy]=P(av);
-  $('gauge').innerHTML='<defs><linearGradient id="gg"><stop offset="0" stop-color="#3d8bff"/><stop offset=".5" stop-color="#9aa7b8"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><path d="M'+sx+' '+sy+'A40 40 0 1 1 '+ex+' '+ey+'" stroke="#13233a" stroke-width="7" fill="none" stroke-linecap="round"/>'+(isNaN(v)?'':'<path d="M'+sx+' '+sy+'A40 40 0 '+(av-a0>Math.PI?1:0)+' 1 '+vx.toFixed(1)+' '+vy.toFixed(1)+'" stroke="url(#gg)" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="'+vx.toFixed(1)+'" cy="'+vy.toFixed(1)+'" r="5" fill="#2ee6ff" style="filter:drop-shadow(0 0 4px #2ee6ff)"/>');
-}
+// ---------- sheet ----------
+function openSheet(on){sheet.classList.toggle('open',on);$('grab').setAttribute('aria-expanded',on)}
+$('grab').addEventListener('click',()=>openSheet(!sheet.classList.contains('open')));
+let sy=null;$('grab').addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive:true});
+$('grab').addEventListener('touchend',e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;if(d<-30)openSheet(true);else if(d>30)openSheet(false);sy=null});
+
 function radar(ps,c){
-  const N=7,R=46,C=60,xy=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [(C+Math.cos(a)*r).toFixed(1),(C+Math.sin(a)*r).toFixed(1)]};
-  let s='';for(const k of[.25,.5,.75,1])s+='<polygon points="'+ps.map((_,i)=>xy(i,R*k).join(',')).join(' ')+'" fill="none" stroke="#1d3350"/>';
-  ps.forEach((e,i)=>{const [x,y]=xy(i,R);s+='<line x1="60" y1="60" x2="'+x+'" y2="'+y+'" stroke="#1d3350"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+e.c+'"/>'});
-  s+='<polygon points="'+ps.map((e,i)=>xy(i,R*Math.max(.06,Math.sqrt(e.p))).join(',')).join(' ')+'" fill="'+c+'" fill-opacity=".35" stroke="'+c+'" stroke-width="1.6"/>';
-  return '<svg viewBox="0 0 120 120" role="img" aria-label="กราฟเรดาร์ 7 อารมณ์">'+s+'</svg>';
+  const N=7,R=44,C=50,xy=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [(C+Math.cos(a)*r).toFixed(1),(C+Math.sin(a)*r).toFixed(1)]};
+  let s='';for(const k of[.5,1])s+='<polygon points="'+ps.map((_,i)=>xy(i,R*k).join(',')).join(' ')+'" fill="none" stroke="#ffffff22"/>';
+  ps.forEach((e,i)=>{const [x,y]=xy(i,R);s+='<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="'+e.c+'"/>'});
+  s+='<polygon points="'+ps.map((e,i)=>xy(i,R*Math.max(.06,Math.sqrt(e.p))).join(',')).join(' ')+'" fill="'+c+'" fill-opacity=".3" stroke="'+c+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="กราฟเรดาร์ 7 อารมณ์">'+s+'</svg>';
 }
 function crop(b){
-  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),mir=view.classList.contains('mirror')&&src===vid;
-  const m=b.width*.15,s=Math.max(b.width,b.height)+2*m;if(mir){g.translate(128,0);g.scale(-1,1)}
-  try{g.drawImage(src,b.x-m,b.y-m,s,s,0,0,128,128)}catch(e){}return c;
+  const c=document.createElement('canvas');c.width=c.height=112;const g=c.getContext('2d'),mir=view.classList.contains('mirror')&&src===vid;
+  const m=b.width*.15,s=Math.max(b.width,b.height)+2*m;if(mir){g.translate(112,0);g.scale(-1,1)}
+  try{g.drawImage(src,b.x-m,b.y-m,s,s,0,0,112,112)}catch(e){}return c;
 }
 function renderGroup(list){
-  $('sFaces').textContent=list.length+' ใบหน้า';
-  if(!list.length){gauge(NaN);$('gVal').textContent='–';$('gMood').textContent='ไม่พบใบหน้า';$('gStack').innerHTML='';$('gCnt').textContent='ลองให้หน้าตรง แสงสว่างขึ้น หรือเข้าใกล้กว่านี้';$('gK').textContent='ดัชนีอารมณ์กลุ่ม';return}
+  if(!list.length){$('gVal').textContent='–';$('gDom').textContent=mode?'ไม่พบใบหน้า':'ยังไม่มีผล';$('gBar').innerHTML='';$('gMood').textContent=mode?'ลองให้หน้าตรง แสงสว่างขึ้น หรือเข้าใกล้กว่านี้':'ส่องกล้องไปที่คน แล้ว AI จะอ่านอารมณ์ทุกคนในภาพ';$('gK').textContent='บรรยากาศกลุ่ม';return}
   const avg=EM.map(e=>({...e,p:list.reduce((a,f)=>a+f.ps.find(x=>x.k===e.k).p,0)/list.length})),dg=detail(avg),cnt={};
-  list.forEach(f=>{const k=detail(f.ps).d.sh;cnt[k]=(cnt[k]||0)+1});
-  gauge(dg.val);$('gVal').textContent=(dg.val>=0?'+':'')+Math.round(dg.val*100);
-  $('gK').textContent='ดัชนีอารมณ์กลุ่ม · '+list.length+' คน';$('gMood').textContent=moodOf(dg.val);
-  $('gStack').innerHTML=avg.map(e=>'<span style="width:'+(e.p*100).toFixed(1)+'%;background:'+e.c+';box-shadow:0 0 8px '+e.c+'88"></span>').join('');
-  $('gCnt').textContent=Object.entries(cnt).map(([k,n])=>k+' '+n).join(' · ');
+  list.forEach(f=>{const k=detail(f.ps).d.k;cnt[k]=(cnt[k]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],te=EM.find(e=>e.k===top[0]);
+  $('gK').textContent='บรรยากาศกลุ่ม · '+list.length+' คน';$('gVal').textContent=sign(dg.val);gText=list.length+' คน · บรรยากาศ '+sign(dg.val);
+  $('gDom').innerHTML=iconSvg(te,20)+' ';$('gDom').append(te.th);
+  $('gBar').innerHTML=avg.map(e=>'<i style="width:'+(e.p*100).toFixed(1)+'%;background:'+e.c+'"></i>').join('');
+  $('gMood').textContent=moodOf(dg.val)+' · '+EM.filter(e=>cnt[e.k]).map(e=>e.th+' '+cnt[e.k]).join(' · ');
 }
+function renderPeople(){
+  const el=$('ppl');
+  if(!shown.length){el.innerHTML='';return}
+  el.innerHTML=[...shown].sort((a,b)=>a.id-b.id).map(f=>{const d=detail(f.ps).d;return '<button class="p'+(f.id===hlId?' hl':'')+'" data-id="'+f.id+'">'+iconSvg(d,26)+'<b>'+Math.round(d.p*100)+'%</b><small>#'+f.id+' '+d.th+'</small></button>'}).join('');
+}
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('.p');if(b)focusPerson(+b.dataset.id)});
 function renderCards(){
-  const cards=$('cards');cards.innerHTML='';
+  const cards=$('cards');
+  if(!shown.length){cards.innerHTML='<div class="empty">ยังไม่พบใบหน้า</div>';return}
+  cards.innerHTML='';
   for(const f of [...shown].sort((a,b)=>a.id-b.id)){
     const d=detail(f.ps),el=document.createElement('div');el.className='card'+(f.id===hlId?' hl':'');el.id='card'+f.id;
-    el.innerHTML='<div class="pc"><span></span><div><div class="k">คนที่ '+f.id+' · อายุ ~'+Math.round(f.age)+' · '+(f.gender==='male'?'ชาย':'หญิง')+' '+Math.round(f.gp*100)+'%</div><div class="dom" style="color:'+d.d.c+';text-shadow:0 0 12px '+d.d.c+'66">'+d.d.th+' '+Math.round(d.d.p*100)+'%</div></div>'+radar(f.ps,d.d.c)+'</div>'+
+    el.innerHTML='<div class="pc"><span></span><div><div class="k">คนที่ '+f.id+' · อายุ ~'+Math.round(f.age)+' · '+(f.gender==='male'?'ชาย':'หญิง')+'</div><div class="dom">'+d.d.th+' '+Math.round(d.d.p*100)+'%</div></div>'+radar(f.ps,d.d.c)+'</div>'+
      '<div class="read">'+d.txt+'</div>'+
-     d.sorted.map(e=>'<div class="row"><span>'+e.th+'</span><span class="t"><i style="width:'+(e.p*100).toFixed(1)+'%;background:'+e.c+';box-shadow:0 0 6px '+e.c+'"></i></span><span class="v">'+(e.p*100).toFixed(1)+'%</span></div>').join('')+
-     '<div class="chips"><div>บวก/ลบ<b>'+(d.val>=0?'+':'')+Math.round(d.val*100)+'</b></div><div>พลังงาน<b>'+(d.aro>.6?'สูง':d.aro>.35?'กลาง':'ต่ำ')+' '+Math.round(d.aro*100)+'</b></div><div>อายุ<b>~'+Math.round(f.age)+' ปี</b></div><div>ความมั่นใจ<b>'+Math.round(f.score*100)+'%</b></div></div>';
+     d.sorted.map(e=>'<div class="row"><span>'+e.th+'</span><span class="t"><i style="width:'+(e.p*100).toFixed(1)+'%;background:'+e.c+'"></i></span><span class="v">'+(e.p*100).toFixed(1)+'%</span></div>').join('')+
+     '<div class="chips"><div>บวก/ลบ<b>'+sign(d.val)+'</b></div><div>พลังงาน<b>'+(d.aro>.6?'สูง':d.aro>.35?'กลาง':'ต่ำ')+'</b></div><div>อายุ<b>~'+Math.round(f.age)+'</b></div><div>มั่นใจ<b>'+Math.round(f.score*100)+'%</b></div></div>';
     el.querySelector('.pc span').replaceWith(crop(f.box));cards.appendChild(el);
   }
 }
-function personAvg(t){return EM.map((e,i)=>({...e,p:t.sum[i]/t.n}))}
+const personAvg=t=>EM.map((e,i)=>({...e,p:t.sum[i]/t.n}));
 function renderMeeting(){
   if(mode!=='meet')return;
-  const W=300,H=80,n=timeline.length,px=i=>(n<2?0:i/(n-1)*W).toFixed(1),py=v=>(H/2-v*(H/2-6)).toFixed(1);
-  $('spark').innerHTML='<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6ff" stop-opacity=".35"/><stop offset="1" stop-color="#2ee6ff" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" stroke="#1d3350" stroke-dasharray="3 3"/>'+
-   (n>1?'<path d="M0 '+H+' '+timeline.map((p,i)=>'L'+px(i)+' '+py(p.v)).join(' ')+' L'+W+' '+H+'Z" fill="url(#sg)"/><polyline points="'+timeline.map((p,i)=>px(i)+','+py(p.v)).join(' ')+'" fill="none" stroke="#2ee6ff" stroke-width="2"/>':'');
-  if(n>4){const lo=timeline.reduce((a,b)=>b.v<a.v?b:a);$('meetNote').textContent='ตอนนี้ '+moodOf(timeline[n-1].v)+' · ต่ำสุดที่เวลา '+fmt(lo.t)+' ('+(lo.v>=0?'+':'')+Math.round(lo.v*100)+')'}
+  const W=300,H=70,n=timeline.length,px=i=>(n<2?0:i/(n-1)*W).toFixed(1),py=v=>(H/2-v*(H/2-6)).toFixed(1);
+  $('spark').innerHTML='<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd60a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" stroke="#ffffff30" stroke-dasharray="3 3"/>'+
+   (n>1?'<path d="M0 '+H+' '+timeline.map((p,i)=>'L'+px(i)+' '+py(p.v)).join(' ')+' L'+W+' '+H+'Z" fill="url(#sg)"/><polyline points="'+timeline.map((p,i)=>px(i)+','+py(p.v)).join(' ')+'" fill="none" stroke="#ffd60a" stroke-width="2"/>':'');
+  if(n>4){const lo=timeline.reduce((a,b)=>b.v<a.v?b:a);$('meetNote').textContent='ตอนนี้ '+moodOf(timeline[n-1].v)+' · ต่ำสุดที่เวลา '+fmt(lo.t)+' ('+sign(lo.v)+')'}
   const ppl=tracks.filter(t=>t.n>3).sort((a,b)=>a.id-b.id);
-  $('who').innerHTML='<div class="k" style="margin-bottom:4px">รายคน (เฉลี่ยตั้งแต่เริ่ม)</div>'+(ppl.length?ppl.map(t=>{const d=detail(personAvg(t));return '<div class="who">'+iconSvg(d.d,24)+'<span>คนที่ '+t.id+' · '+d.d.th+'</span><em>'+(d.val>=0?'+':'')+Math.round(d.val*100)+'</em></div>'}).join(''):'<div class="empty">ยังไม่พบใบหน้า</div>');
+  $('who').innerHTML=ppl.map(t=>{const d=detail(personAvg(t));return '<div class="who">'+iconSvg(d.d,22)+'<span>คนที่ '+t.id+' · '+d.d.th+'</span><em>'+sign(d.val)+'</em></div>'}).join('');
 }
 $('bCopy').addEventListener('click',async()=>{
   const ppl=tracks.filter(t=>t.n>3).sort((a,b)=>a.id-b.id);
-  const lines=['สรุปอารมณ์การประชุม (MoodLens AI)','ระยะเวลา '+fmt((performance.now()-t0)/1000),'บรรยากาศเฉลี่ย '+(timeline.length?Math.round(timeline.reduce((a,b)=>a+b.v,0)/timeline.length*100):0)];
-  ppl.forEach(t=>{const d=detail(personAvg(t));lines.push('คนที่ '+t.id+': '+d.d.th+' '+Math.round(d.d.p*100)+'% · บวก/ลบ '+Math.round(d.val*100))});
+  const lines=['สรุปอารมณ์การประชุม (MoodLens AI)','ระยะเวลา '+fmt((performance.now()-t0)/1000),'บรรยากาศเฉลี่ย '+(timeline.length?sign(timeline.reduce((a,b)=>a+b.v,0)/timeline.length):'–')];
+  ppl.forEach(t=>{const d=detail(personAvg(t));lines.push('คนที่ '+t.id+': '+d.d.th+' '+Math.round(d.d.p*100)+'% · บวก/ลบ '+sign(d.val))});
   try{await navigator.clipboard.writeText(lines.join('\n'));$('bCopy').textContent='คัดลอกแล้ว'}catch(e){$('bCopy').textContent='คัดลอกไม่ได้'}
   setTimeout(()=>$('bCopy').textContent='คัดลอกสรุปการประชุม',2000);
 });
 
 // ---------- detection ----------
-const toFaces=res=>res.map(r=>({box:r.detection.box,score:r.detection.score,ps:probs(r.expressions),age:r.age,gender:r.gender,gp:r.genderProbability,pts:r.landmarks.positions}));
+const toFaces=res=>res.map(r=>({box:r.detection.box,score:r.detection.score,ps:probs(r.expressions),age:r.age,gender:r.gender,gp:r.genderProbability}));
 function track(faces){
   const used=new Set(),out=[];
   for(const f of faces){
     const cx=f.box.x+f.box.width/2,cy=f.box.y+f.box.height/2;let best=null,bd=1e9;
     for(const t of tracks){if(used.has(t.id))continue;const d=Math.hypot(t.cx-cx,t.cy-cy);if(d<bd&&d<f.box.width*1.2){bd=d;best=t}}
-    if(best){const a=.35;best.ps.forEach((e,i)=>e.p=e.p*(1-a)+f.ps[i].p*a);best.age=best.age*.85+f.age*.15;
-      Object.assign(best,{box:f.box,score:f.score,cx,cy,gender:f.gender,gp:f.gp,pts:f.pts,miss:0});used.add(best.id);out.push(best)}
+    if(best){const a=.25;best.ps.forEach((e,i)=>e.p=e.p*(1-a)+f.ps[i].p*a);best.age=best.age*.85+f.age*.15;
+      const o=best.sb||best.box,k=Math.min(1,Math.hypot(o.x-f.box.x,o.y-f.box.y)/(o.width*.6))*.5+.2;best.sb={x:o.x+(f.box.x-o.x)*k,y:o.y+(f.box.y-o.y)*k,width:o.width+(f.box.width-o.width)*.25,height:o.height+(f.box.height-o.height)*.25};
+      Object.assign(best,{box:f.box,score:f.score,cx,cy,gender:f.gender,gp:f.gp,miss:0});used.add(best.id);out.push(best)}
     else{const t={...f,id:nextId++,cx,cy,miss:0,sum:EM.map(()=>0),n:0};used.add(t.id);out.push(t)}
   }
   for(const t of tracks)if(!used.has(t.id)&&++t.miss<(mode==='meet'?150:8))out.push(t);
   for(const t of out)if(t.miss===0){t.ps.forEach((e,i)=>t.sum[i]+=e.p);t.n++}
   tracks=out;return out.filter(t=>t.miss===0);
 }
+const renderAll=()=>{renderGroup(shown);renderPeople();renderCards();renderMeeting()};
 async function loop(){
   if(mode!=='live'&&mode!=='meet')return;
   if(vid.readyState>=2&&vid.videoWidth){
     const res=await faceapi.detectAllFaces(vid,new faceapi.TinyFaceDetectorOptions({inputSize:mode==='meet'?608:416,scoreThreshold:mode==='meet'?.4:.45})).withFaceLandmarks().withFaceExpressions().withAgeAndGender();
     if(mode!=='live'&&mode!=='meet')return;
     shown=track(toFaces(res));src=vid;draw(shown,vid.videoWidth,vid.videoHeight);
-    const now=performance.now();fpsT.push(now);while(fpsT.length&&now-fpsT[0]>1000)fpsT.shift();$('sFps').textContent=fpsT.length+' FPS';
+    const now=performance.now();$('sFaces').textContent=shown.length+' คน · '+(mode==='meet'?'ประชุม':'สด');
     if(mode==='meet'){$('sTime').textContent=fmt((now-t0)/1000);if(now-lastSample>2000&&shown.length){lastSample=now;timeline.push({t:(now-t0)/1000,v:shown.reduce((a,f)=>a+detail(f.ps).val,0)/shown.length});if(timeline.length>1800)timeline.splice(0,2)}}
-    if(now-lastUi>800){lastUi=now;renderGroup(shown);renderCards();renderMeeting()}
+    if(now-lastUi>800){lastUi=now;renderAll()}
   }
   requestAnimationFrame(loop);
 }
-function stopAll(){
-  mode='';if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}vid.srcObject=null;
-  $('bLive').querySelector('span').textContent='เปิดกล้องสด';$('bMeet').querySelector('span').textContent='ประชุมออนไลน์';
-  $('bLive').classList.remove('on');$('bMeet').classList.remove('on');$('bFlip').disabled=true;$('sFps').textContent='– FPS';live(false,'พร้อมใช้งาน');
+
+// ---------- record video (picture + analysis overlay) ----------
+let rec=null,recCv=null,recG=null,recRaf=0,recT0=0,recBlob=null,recChunks=[],gText='';
+const MIMES=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];
+function recFrame(){
+  if(!rec)return;
+  const w=vid.videoWidth,h=vid.videoHeight;
+  if(w&&h){
+    if(recCv.width!==w||recCv.height!==h){recCv.width=w;recCv.height=h}
+    recG.save();if(view.classList.contains('mirror')){recG.translate(w,0);recG.scale(-1,1)}recG.drawImage(vid,0,0,w,h);recG.restore();
+    if(ov.width===w&&ov.height===h)recG.drawImage(ov,0,0);
+    const fs=Math.max(14,w/45);recG.font='500 '+fs+'px Kanit,sans-serif';const t='MoodLens AI'+(gText?'  ·  '+gText:'');
+    const tw=recG.measureText(t).width+fs*1.4;recG.fillStyle='rgba(12,8,26,.7)';recG.beginPath();recG.roundRect(fs*.8,h-fs*2.8,tw,fs*2,fs);recG.fill();
+    recG.fillStyle='#fff';recG.textAlign='left';recG.textBaseline='middle';recG.fillText(t,fs*1.5,h-fs*1.8);
+  }
+  $('sRec').textContent='REC '+fmt((performance.now()-recT0)/1000);
+  recRaf=requestAnimationFrame(recFrame);
 }
-function reset(){tracks=[];nextId=1;shown=[];hlId=0;timeline=[];lastSample=0;fpsT=[]}
+function startRec(){
+  if(!(mode==='live'||mode==='meet'))return;
+  if(!window.MediaRecorder){say('เครื่องนี้อัดวิดีโอจากแอปไม่ได้ ลองใช้ตัวอัดหน้าจอของมือถือแทน',8000);return}
+  const type=MIMES.find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||'';
+  recCv=document.createElement('canvas');recCv.width=vid.videoWidth||1280;recCv.height=vid.videoHeight||720;recG=recCv.getContext('2d');
+  recChunks=[];
+  try{rec=new MediaRecorder(recCv.captureStream(30),type?{mimeType:type,videoBitsPerSecond:5e6}:{})}catch(e){rec=null;say('เริ่มอัดวิดีโอไม่ได้');return}
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};
+  rec.onstop=()=>{const tp=(rec&&rec.mimeType)||type||'video/webm';recBlob=new Blob(recChunks,{type:tp});recBlob.ext=tp.includes('mp4')?'mp4':'webm';
+    $('savedT').textContent='อัดวิดีโอเสร็จ ('+(recBlob.size/1048576).toFixed(1)+' MB)';$('saved').classList.add('open');rec=null};
+  rec.start(1000);recT0=performance.now();$('sRec').hidden=false;$('bRec').classList.add('recon');$('bRec').setAttribute('aria-label','หยุดอัดวิดีโอ');recFrame();
+}
+function stopRec(){if(!rec)return;cancelAnimationFrame(recRaf);try{rec.stop()}catch(e){}$('sRec').hidden=true;$('bRec').classList.remove('recon');$('bRec').setAttribute('aria-label','อัดวิดีโอ')}
+$('bRec').addEventListener('click',()=>rec?stopRec():startRec());
+$('bSave').addEventListener('click',async()=>{
+  if(!recBlob)return;const d=new Date(),pad=n=>String(n).padStart(2,'0');
+  const name='MoodLens-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.'+recBlob.ext;
+  const file=new File([recBlob],name,{type:recBlob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'MoodLens AI'});$('saved').classList.remove('open');return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('saved').classList.remove('open');
+});
+$('bSaveX').addEventListener('click',()=>$('saved').classList.remove('open'));
+function shutState(){
+  const b=$('bShut');b.classList.toggle('on',mode==='live'||mode==='meet');b.classList.toggle('meet',sel==='meet'&&mode!=='meet');
+  b.setAttribute('aria-label',sel==='photo'?'ถ่ายรูป':mode?'หยุด':sel==='meet'?'เริ่มวิเคราะห์ประชุม':'เปิดกล้องสด');
+  $('sTime').hidden=mode!=='meet';$('bRec').disabled=!(mode==='live'||mode==='meet');
+  const c=$('sFaces');c.classList.toggle('live',mode==='live'||mode==='meet');
+}
+function stopAll(){stopRec();mode='';if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}vid.srcObject=null;$('sFaces').textContent=shown.length?shown.length+' คน':'พร้อม';shutState()}
+function reset(){tracks=[];nextId=1;shown=[];hlId=0;timeline=[];lastSample=0}
 async function startStream(kind){
   stopAll();say('');
   try{
     if(kind==='meet')stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false});
     else stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});
-  }catch(e){
-    say(kind==='meet'?'ยังไม่ได้เลือกหน้าต่างประชุม กด "ประชุมออนไลน์" อีกครั้งแล้วเลือกหน้าต่าง Zoom / Meet / Teams':'เปิดกล้องไม่ได้ กรุณาอนุญาตให้ใช้กล้องในการตั้งค่าเบราว์เซอร์ หรือใช้ปุ่ม "ถ่ายรูป" แทน');return}
+  }catch(e){say(kind==='meet'?'ยังไม่ได้เลือกหน้าต่างประชุม กดปุ่มกลางอีกครั้งแล้วเลือกหน้าต่าง Zoom / Meet / Teams':'เปิดกล้องไม่ได้ กรุณาอนุญาตให้ใช้กล้องในการตั้งค่าเบราว์เซอร์ หรือใช้โหมดภาพถ่ายแทน',9000);return}
   reset();vid.srcObject=stream;await vid.play();img.style.display='none';vid.style.display='block';idle('');
-  view.classList.toggle('mirror',kind==='live'&&facing==='user');mode=kind;t0=performance.now();
+  view.classList.toggle('mirror',kind==='live'&&facing==='user');view.classList.toggle('cover',kind==='live');mode=kind;t0=performance.now();
   stream.getVideoTracks()[0].addEventListener('ended',()=>{if(mode===kind)stopAll()});
-  if(kind==='live'){$('bLive').querySelector('span').textContent='ปิดกล้อง';$('bLive').classList.add('on');$('bFlip').disabled=false;live(true,'AI กำลังวิเคราะห์')}
-  else{$('bMeet').querySelector('span').textContent='หยุดวิเคราะห์ประชุม';$('bMeet').classList.add('on');live(true,'กำลังวิเคราะห์การประชุม')}
-  $('meetP').hidden=kind!=='meet';$('sTime').hidden=kind!=='meet';
-  loop();
+  $('meetP').hidden=kind!=='meet';shutState();renderAll();loop();
 }
 async function analyzeFile(file){
   if(!file)return;if(!ready){say('รอให้ AI โหลดเสร็จก่อนครับ');return}
-  stopAll();reset();vid.style.display='none';view.classList.remove('mirror');say('');$('meetP').hidden=true;$('sTime').hidden=true;mode='photo';
-  img.src=URL.createObjectURL(file);try{await img.decode()}catch(e){say('เปิดรูปนี้ไม่ได้');return}
+  stopAll();reset();vid.style.display='none';view.classList.remove('mirror','cover');say('');$('meetP').hidden=true;mode='photo';
+  img.src=URL.createObjectURL(file);try{await img.decode()}catch(e){say('เปิดรูปนี้ไม่ได้');mode='';return}
   const sc=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
   c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  img.style.display='block';idle('');ov.width=c.width;ov.height=c.height;
-  live(true,'กำลังวิเคราะห์ภาพ…');await new Promise(r=>setTimeout(r,40));
+  img.style.display='block';ov.width=c.width;ov.height=c.height;ov.getContext('2d').clearRect(0,0,c.width,c.height);
+  idle('');$('sFaces').textContent='กำลังวิเคราะห์…';await new Promise(r=>setTimeout(r,40));
   const res=await faceapi.detectAllFaces(c,new faceapi.SsdMobilenetv1Options({minConfidence:.4,maxResults:60})).withFaceLandmarks().withFaceExpressions().withAgeAndGender();
-  live(false,'วิเคราะห์ภาพเสร็จ');
   shown=toFaces(res).sort((a,b)=>a.box.x-b.box.x).map((f,i)=>({...f,id:i+1}));src=c;
-  draw(shown,c.width,c.height);renderGroup(shown);renderCards();
+  $('sFaces').textContent=shown.length+' คน · ภาพถ่าย';draw(shown,c.width,c.height);renderAll();
+  if(!shown.length)say('ไม่พบใบหน้าในภาพนี้ ลองภาพที่เห็นหน้าชัดและสว่างขึ้น');
 }
-window.__analyze=analyzeFile;
 
-$('bLive').addEventListener('click',()=>mode==='live'?stopAll():startStream('live'));
-$('bMeet').addEventListener('click',()=>mode==='meet'?stopAll():startStream('meet'));
-$('bFlip').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';startStream('live')});
+function setMode(m){
+  if(m==='meet'&&!canMeet){say('โหมดประชุมใช้ได้บนคอมพิวเตอร์ (Chrome หรือ Edge) เปิดลิงก์เดียวกันบนคอมได้เลย',7000);return}
+  sel=m;document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  if(mode&&mode!=='photo'&&mode!==m)stopAll();
+  $('bFlip').disabled=m!=='live';
+  if(!mode&&ready)idle(m==='photo'?'โหมดภาพถ่าย':m==='meet'?'โหมดประชุมออนไลน์':'กล้องสด',m==='photo'?'กดปุ่มกลางเพื่อถ่ายรูป หรือปุ่มซ้ายเพื่อเลือกรูป เหมาะกับภาพหมู่':m==='meet'?'กดปุ่มกลาง แล้วเลือกหน้าต่าง Zoom / Meet / Teams แบบตาราง':'กดปุ่มกลางเพื่อเปิดกล้อง แล้วส่องไปที่คน');
+  shutState();
+}
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('bShut').addEventListener('click',()=>{
+  if(sel==='photo'){$('fCam').click();return}
+  if(mode===sel)stopAll();else startStream(sel);
+});
+$('bFlip').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';if(mode==='live')startStream('live')});
 for(const id of['fCam','fPick'])$(id).addEventListener('change',e=>{analyzeFile(e.target.files[0]);e.target.value=''});
-gauge(NaN);
+renderAll();
 
 // ---------- install as app ----------
 let deferred=null;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('bInstall').style.display='flex'});
-if(ios&&!standalone)$('bInstall').style.display='flex';
-$('bInstall').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('bInstall').style.display='none'}else $('sheet').classList.add('open')});
-$('bSheet').addEventListener('click',()=>$('sheet').classList.remove('open'));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('bInstall').hidden=false});
+if(ios&&!standalone)$('bInstall').hidden=false;
+$('bInstall').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('bInstall').hidden=true}else $('iosSheet').classList.add('open')});
+$('bIos').addEventListener('click',()=>$('iosSheet').classList.remove('open'));
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-loadModels().catch(e=>{idle('โหลด AI ไม่สำเร็จ','ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้านี้ ('+e.message+')')});
+loadModels().catch(e=>idle('โหลด AI ไม่สำเร็จ','ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้านี้ ('+e.message+')'));
 }
 </script>
 </body>
